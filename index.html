@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Journalist Portfolio | BIWD2110</title>
+  <!-- 
+    VERY BEGINNER FRIENDLY CSS 
+    - no complex animations
+    - simple layout (blocks, basic flex)
+    - easy to read and change
+  -->
+  <style>
+    /* ---------- GLOBAL RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #eef3f7;
+      color: #1d2b3a;
+      line-height: 1.6;
+      padding: 10px;
+    }
+
+    /* ---------- NAVIGATION (TABS) ---------- */
+    .nav-bar {
+      background-color: #0a3144;
+      text-align: center;
+      padding: 15px 0;
+      margin-bottom: 25px;
+      border-radius: 50px;
+    }
+
+    .nav-bar a {
+      color: white;
+      text-decoration: none;
+      background-color: #1f5770;
+      padding: 8px 18px;
+      margin: 0 5px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: bold;
+      font-size: 18px;
+      border: 2px solid transparent;
+    }
+
+    .nav-bar a:hover {
+      background-color: #3584a4;
+      border-color: white;
+    }
+
+    /* ---------- SECTIONS (shared card style) ---------- */
+    .section {
+      background: white;
+      border-radius: 30px;
+      padding: 30px 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.05);
+      border: 2px solid #c9ddee;
+    }
+
+    h2 {
+      color: #0a3144;
+      font-size: 32px;
+      margin-bottom: 20px;
+      border-left: 12px solid #1f5770;
+      padding-left: 20px;
+    }
+
+    /* ---------- ABOUT ME (flex for beginner) ---------- */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .about-text {
+      flex: 2; /* takes more space */
+      min-width: 250px;
+    }
+
+    .about-photo {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 50%;
+      border: 5px solid #1f5770;
+      background: #b7d5e9;
+    }
+
+    /* skills (simple badges) */
+    .skills-list {
+      margin: 15px 0 20px;
+    }
+
+    .skill-badge {
+      background-color: #1f5770;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 5px 5px 0 0;
+      font-weight: bold;
+    }
+
+    .cv-button {
+      background-color: #0a3144;
+      color: white;
+      padding: 12px 28px;
+      text-decoration: none;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: bold;
+      border: 3px solid #1f5770;
+      margin-top: 15px;
+    }
+
+    .cv-button:hover {
+      background-color: #1f5770;
+    }
+
+    /* ---------- ARTICLES (cards) ---------- */
+    .articles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .article-card {
+      background: #f0f8ff;
+      padding: 25px;
+      border-radius: 25px;
+      flex: 1 1 250px;
+      border: 2px solid #b1d1e8;
+    }
+
+    .article-card h3 {
+      font-size: 24px;
+      color: #0f3b4f;
+      margin-bottom: 10px;
+    }
+
+    .article-date {
+      color: #1f5770;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* ---------- PHOTO GALLERY (simple grid) ---------- */
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .gallery-item {
+      flex: 1 1 180px;
+      background: #c2d9ec;
+      border-radius: 40px 10px 40px 10px;
+      border: 4px solid white;
+      overflow: hidden;
+      aspect-ratio: 1/1; /* square */
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- CONTACT & SOCIAL (simple) ---------- */
+    .contact-social-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .contact-form {
+      flex: 2;
+      background: #f2f9ff;
+      padding: 25px;
+      border-radius: 30px;
+      border: 2px solid #9cc0db;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #bed9f0;
+      border-radius: 60px;
+      font-size: 16px;
+      background: white;
+    }
+
+    textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+
+    .send-btn {
+      background: #0a3144;
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      border-radius: 60px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 3px solid #1f5770;
+    }
+
+    .send-btn:hover {
+      background: #1f5770;
+    }
+
+    /* social block */
+    .social-block {
+      flex: 1;
+      background: #0a3144;
+      padding: 25px;
+      border-radius: 40px;
+      color: white;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .social-block h3 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      border-bottom: 3px dashed #6ea8cf;
+      padding-bottom: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      background: white;
+      color: #0a3144;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: bold;
+      border: 3px solid #b1d9ff;
+    }
+
+    .social-links a:hover {
+      background: #ffd966;
+      transform: scale(1.05);
+    }
+
+    .submission-footer a {
+      color: #ffe49e;
+      font-weight: bold;
+      margin: 0 5px;
+    }
+
+    /* responsive with simple media queries */
+    @media screen and (max-width: 700px) {
+      .nav-bar a {
+        display: block;
+        margin: 8px 20px;
+      }
+      h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media screen and (max-width: 500px) {
+      .about-container, .contact-social-container {
+        flex-direction: column;
+      }
+      .gallery-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION TABS (beginner friendly) ========== -->
+  <div class="nav-bar">
+    <a href="#about">📄 ABOUT ME</a>
+    <a href="#articles">📰 ARTICLES</a>
+    <a href="#gallery">📷 GALLERY</a>
+    <a href="#contact">✉️ CONTACT</a>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <section id="about" class="section">
+    <h2>👋 About me</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p style="font-size:24px; font-weight:bold;">Hi, I'm <span style="color:#1f5770;">Tikoe Thatjane</span></p>
+        <p>I am a journalist based in Maseru, Lesotho. I write about community stories, culture, and social issues. I have 5 years of experience in radio and digital media.</p>
+        
+        <div class="skills-list">
+          <span class="skill-badge">Investigative</span>
+          <span class="skill-badge">Photojournalism</span>
+          <span class="skill-badge">Sesotho / English</span>
+          <span class="skill-badge">Audio editing</span>
+          <span class="skill-badge">Feature writing</span>
+        </div>
+        <p style="margin-top:8px;"><small>References & portfolio included</small></p>
+      </div>
+
+      <div class="about-photo">
+    <img src="photo1.jpg" alt="Tikoe Thatjane - Journalist" class="profile-img">
+    <p><strong>Tikoe Thatjane</strong></p>
+</div>
+    </div>
+  </section>
+
+  <!-- ARTICLES / BLOG POSTS SECTION -->
+  <section id="articles" class="section">
+    <h2>📝 Recent articles</h2>
+    <div class="articles-grid">
+      <div class="article-card">
+        <h3>🎙️ Community radio boom</h3>
+        <p>How local stations in Mokhotlong are giving voice to youth and elders.</p>
+        <div class="article-date">March 2025 · 5 min</div>
+      </div>
+      <div class="article-card">
+        <h3>📸 Drought through a lens</h3>
+        <p>Photo story: women repairing traditional wells in rural areas.</p>
+        <div class="article-date">February 2025 · 7 min</div>
+      </div>
+      <div class="article-card">
+        <h3>📖 Preserving folklore</h3>
+        <p>Digital archive of Sesotho folktales launched by university.</p>
+        <div class="article-date">March 12 · 4 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOJOURNALISM GALLERY -->
+  <section id="gallery" class="section">
+    <h2>📷 Photo gallery</h2>
+    <div class="gallery-grid">
+      <!-- using simple colored image placeholders (easy to replace) -->
+      <div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233f7b9c'/%3E%3Ctext x='20' y='55' fill='white' font-size='14'%3Emarket%3C/text%3E%3C/svg%3E" alt="market"></div>
+      <div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236a8c4a'/%3E%3Ctext x='20' y='55' fill='white' font-size='14'%3Emountain%3C/text%3E%3C/svg%3E" alt="landscape"></div>
+      <div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23b57e5c'/%3E%3Ctext x='20' y='55' fill='white' font-size='14'%3Eportrait%3C/text%3E%3C/svg%3E" alt="portrait"></div>
+      <div class="gallery-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%237d5d7a'/%3E%3Ctext x='20' y='55' fill='white' font-size='14'%3Eceremony%3C/text%3E%3C/svg%3E" alt="cultural event"></div>
+    </div>
+    <p style="text-align:center;">Moments from my assignments (click to expand later)</p>
+  </section>
+
+  <!-- CONTACT FORM + SOCIAL MEDIA LINKS -->
+  <section id="contact" class="section">
+    <h2>📬 Contact & social</h2>
+    <div class="contact-social-container">
+      <!-- contact form (beginner friendly) -->
+      <div class="contact-form">
+        <form action="#" method="post">
+          <div class="form-group">
+            <input type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your email address" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="Write your message, story tip, or feedback..."></textarea>
+          </div>
+          <button type="submit" class="send-btn">📨 SEND MESSAGE</button>
+        </form>
+      </div>
+
+      <!-- social media links block -->
+      <div class="social-block">
+        <h3>follow me</h3>
+        <div class="social-links">
+          <a href="#">📘</a> <!-- facebook -->
+          <a href="#">📷</a> <!-- instagram -->
+          <a href="#">🐦</a> <!-- twitter/x -->
+          <a href="#">🔗</a> <!-- linkedin -->
+          <a href="#">🎥</a> <!-- youtube -->
+        </div>
+        <p style="margin-top:30px;">@thabo_journo <br> all platforms</p>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align:center; margin:20px; color:#2c5777;">© 2025 Tikoe Thatjane – Journalist portfolio (all sections included)</p>
+</body>
+</html>
